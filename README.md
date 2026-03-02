@@ -175,7 +175,25 @@ docker-compose up --build
 
 A API estará disponível em `http://localhost:5000` com Swagger na raiz (`/`).
 
-### Sem Docker
+### Com Visual Studio
+
+**Pré-requisitos:** Visual Studio 2022 (17.8+), .NET 8 SDK e PostgreSQL rodando localmente (ou via Docker).
+
+1. Abra o arquivo `WakeCommerce.sln` no Visual Studio
+2. Certifique-se de que o PostgreSQL está acessível. Se necessário, suba apenas o banco via Docker:
+
+```bash
+docker-compose up db -d
+```
+
+3. Se estiver usando um PostgreSQL local, ajuste a connection string em `src/WakeCommerce.API/appsettings.Development.json` com suas credenciais
+4. Defina o projeto **WakeCommerce.API** como projeto de inicialização (clique com botão direito → "Definir como Projeto de Inicialização")
+5. Pressione **F5** (ou Ctrl+F5 para rodar sem debug)
+6. O navegador abrirá automaticamente no Swagger com todos os endpoints disponíveis para teste
+
+> As migrations são aplicadas automaticamente ao iniciar a aplicação.
+
+### Via CLI (dotnet run)
 
 **Pré-requisitos:** .NET 8 SDK e PostgreSQL rodando localmente.
 
